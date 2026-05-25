@@ -74,12 +74,45 @@ body {
     flex: 1; min-width: 150px; padding: 25px 20px; background: var(--bg-color);
     border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-family: 'JetBrains Mono';
 }
+
 /* Brilho hover em vermelho */
 .mode-btn:hover { border-color: var(--accent); background: #1c2a3d; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 27, 45, 0.2); }
 .mode-btn .desc { display: block; font-size: 0.8rem; margin-top: 10px; color: var(--text-secondary); font-family: 'Roboto'; }
 
 .progress-container { width: 100%; height: 4px; background-color: var(--border); position: fixed; top: 0; left: 0; z-index: 10; }
 .progress-bar { height: 100%; background-color: var(--accent); width: 0%; transition: width 0.3s ease; box-shadow: 0 0 10px var(--accent); }
+
+/* --- HUD (TEMPO E ACERTOS) --- */
+.quiz-hud {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 600px;
+    margin: 25px auto 0 auto;
+    padding: 0 20px;
+    z-index: 5;
+}
+
+.hud-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#live-score { color: #00b32d; }
+#time-left.danger { color: var(--wrong); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
 
 /* CARDS DO EXAME */
 .quiz-card {
@@ -97,26 +130,14 @@ body {
     background: transparent; border: 1px solid var(--border); color: var(--text-primary);
     padding: 15px; border-radius: 6px; cursor: pointer; font-size: 1rem; text-align: left; transition: 0.2s; min-height: 50px;
 }
+
 /* Fundo levemente vermelho no hover */
 .option-btn:hover { border-color: var(--accent); background: rgba(255, 27, 45, 0.1); }
 .option-btn.clicked { background-color: var(--accent); color: white; font-weight: bold; border-color: var(--accent); }
 
-.option-btn.correct {
-    background-color: #00b32d !important;
-    color: white !important;
-    border-color: #00b32d !important;
-}
-
-.option-btn.wrong {
-    background-color: #ff4444 !important;
-    color: white !important;
-    border-color: #ff4444 !important;
-}
-
-.option-btn:disabled {
-    cursor: not-allowed;
-    opacity: 0.8;
-}
+.option-btn.correct { background-color: #00b32d !important; color: white !important; border-color: #00b32d !important; }
+.option-btn.wrong { background-color: #ff4444 !important; color: white !important; border-color: #ff4444 !important; }
+.option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
 
 /* RESULTADOS */
 #result-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 20, 33, 0.95); display: flex; justify-content: center; align-items: center; z-index: 100; }
