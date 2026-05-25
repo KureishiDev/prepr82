@@ -1,5 +1,4 @@
 // --- SISTEMA DE FUSÃO DOS BANCOS DE DADOS ---
-// Verifica se os arquivos foram carregados no HTML. Se algum faltar, cria um array vazio para não quebrar o site.
 const dataPart0 = typeof fullData !== 'undefined' ? fullData : [];
 const dataPart1 = typeof fullData1 !== 'undefined' ? fullData1 : [];
 const dataPart2 = typeof fullData2 !== 'undefined' ? fullData2 : []; 
@@ -12,6 +11,11 @@ let targetQuestions = 100;
 let quizQuestions = [];
 let userAnswers = {}; 
 let currentQuestionIndex = 0;
+
+// Variáveis para o HUD (Heads-Up Display)
+let liveScore = 0;
+let timerInterval;
+let timeLeft = 90 * 60; // 90 minutos em segundos
 
 document.addEventListener('DOMContentLoaded', () => {
     if (allQuestions.length === 0) {
@@ -50,8 +54,48 @@ function startQuiz() {
     });
 
     currentQuestionIndex = 0;
-    userAnswers = {}; // Reseta as respostas anteriores caso seja um novo jogo
+    userAnswers = {}; 
+    
+    // Zera o HUD e inicia o timer de 90 minutos
+    liveScore = 0;
+    document.getElementById('live-score').innerText = liveScore;
+    startTimer(90 * 60); 
+
     renderQuestion(); 
+}
+
+// LOGICA DO CRONÔMETRO
+function startTimer(seconds) {
+    clearInterval(timerInterval); // Limpa qualquer timer antigo rodando
+    timeLeft = seconds;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert("⏰ Tempo esgotado! O exame será finalizado agora.");
+            finishQuiz();
+        }
+    }, 1000); // 1000 milisegundos = 1 segundo
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    const display = document.getElementById('time-left');
+    
+    // Formata para ter sempre dois dígitos (ex: 09:05)
+    display.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Se faltar menos de 5 minutos (300 segundos), fica vermelho piscante
+    if (timeLeft < 300) {
+        display.classList.add('danger');
+    } else {
+        display.classList.remove('danger');
+    }
 }
 
 function renderQuestion() {
@@ -76,8 +120,10 @@ function renderQuestion() {
                 }).join('')}
             </div>
             
+            <!-- Área onde a explicação vai aparecer após o clique -->
             <div id="feedback-area" class="hidden" style="margin-top: 20px; text-align: left;"></div>
             
+            <!-- Botão para avançar -->
             <button id="btn-next" class="btn-restart hidden" style="margin-top: 20px; width: 100%;" onclick="nextQuestion()">Próxima Questão</button>
         </div>
     `;
@@ -105,6 +151,11 @@ function handleOptionClick(optionIndex, btnElement) {
         // Acertou
         btnElement.classList.add('correct');
         feedbackArea.innerHTML = `<p style="color: #00b32d; font-weight: bold; font-size: 1.1rem;">✅ Resposta Correta!</p>`;
+        
+        // Sobe o score em tempo real e atualiza o HTML
+        liveScore++;
+        document.getElementById('live-score').innerText = liveScore;
+
     } else {
         // Errou
         btnElement.classList.add('wrong');
@@ -116,7 +167,7 @@ function handleOptionClick(optionIndex, btnElement) {
             }
         }
 
-        // Puxa a explicação do data.js (se existir)
+        // Puxa a explicação do arquivo data (se existir)
         const explanationText = item.explanation ? item.explanation : `A resposta correta é: <strong>${correctAnswer}</strong>`;
         
         feedbackArea.innerHTML = `
@@ -143,7 +194,7 @@ function nextQuestion() {
 }
 
 function finishQuiz() {
-    // Completa a barra de progresso
+    clearInterval(timerInterval); // Para o relógio
     document.getElementById('progress-bar').style.width = '100%';
     
     let score = 0;
@@ -190,14 +241,15 @@ function finishQuiz() {
         feedbackMsg.innerHTML = "Excelente desempenho!<br>Você atingiu a pontuação para a certificação.";
         feedbackMsg.style.color = "#00b32d"; 
     } else if (percentage >= 60) {
-        feedbackMsg.innerHTML = "Bom, mas revise os módulos de NAT e Identity Awareness.";
+        feedbackMsg.innerHTML = "Bom, mas revise os módulos mais fracos no relatório.";
         feedbackMsg.style.color = "var(--text-primary)";
     } else {
         feedbackMsg.innerHTML = "Resultado insuficiente. Continue treinando os simulados!";
         feedbackMsg.style.color = "var(--wrong)";
     }
     
-    // Oculta o jogo e mostra a tela de resultados
+    // Oculta o jogo, oculta o HUD e mostra a tela de resultados
     document.getElementById('quiz-container').classList.add('hidden');
+    document.querySelector('.quiz-hud').classList.add('hidden');
     document.getElementById('result-modal').classList.remove('hidden');
 }
