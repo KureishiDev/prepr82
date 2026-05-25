@@ -29,7 +29,7 @@
            <div class="mode-select">
                 <button onclick="initQuiz(10)" class="mode-btn">10 Questões<br><span class="desc">Treino Rápido</span></button>
                 <button onclick="initQuiz(50)" class="mode-btn">50 Questões<br><span class="desc">Meio Exame</span></button>
-                <button onclick="initQuiz(100)" class="mode-btn" style="border-color: #EC008C;">100 Questões<br><span class="desc" style="color:#EC008C;">Exame Completo (CCSA)</span></button>
+                <button onclick="initQuiz(100)" class="mode-btn" style="border-color: #FF1B2D;">100 Questões<br><span class="desc" style="color:#FF1B2D;">Exame Completo (CCSA)</span></button>
             </div>
         </div>
     </div>
@@ -39,6 +39,13 @@
         <div class="progress-container">
             <div id="progress-bar" class="progress-bar"></div>
         </div>
+        
+        <!-- HUD de Tempo e Acertos -->
+        <div class="quiz-hud">
+            <div class="hud-item"> <span id="time-left">90:00</span></div>
+            <div class="hud-item"> Acertos: <span id="live-score">0</span></div>
+        </div>
+        
         <main id="quiz-container" class="center-stage"></main>
     </div>
 
@@ -64,12 +71,16 @@
 
     <footer>
         <div class="footer-content">
-            <p>Simulador desenvolvido por <span class="author">N/A</span></p>
+            <p>Simulador desenvolvido por <span class="author">n/a</span></p>
         </div>
     </footer>
     
+    <!-- Scripts dos Dados (Bancos de Questões) -->
     <script src="data.js"></script>
+    <script src="data1.js"></script>
     <script src="data2.js"></script>
+    
+    <!-- Script Principal da Lógica -->
     <script src="script.js"></script>
 </body>
 </html>
