@@ -1,13 +1,14 @@
 :root {
-    --bg-color: #0b1421; 
-    --card-bg: #142233; 
-    --text-primary: #e6edf3;
+    --bg-color: #0d1117; /* Fundo super escuro (Terminal) */
+    --card-bg: #161b22; /* Fundo dos cards */
+    --text-primary: #c9d1d9;
     --text-secondary: #8b949e;
-    --accent: #FF1B2D; /* Vermelho Opera */
-    --accent-hover: #D91424; /* Vermelho mais escuro para o clique */
+    --accent: #FF1B2D; 
+    --accent-hover: #D91424; 
     --wrong: #ff4444;   
-    --border: #23395b; 
+    --border: #30363d; 
 }
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
 
