@@ -7,6 +7,223 @@ const dataPart2 = typeof fullData2 !== 'undefined' ? fullData2 : [];
 const allQuestions = [...dataPart0, ...dataPart1, ...dataPart2];
 // --------------------------------------------
 
+// =============================================
+// SISTEMA DE REPETIÇÃO ESPAÇADA (Spaced Repetition)
+// Salva no localStorage o histórico de acertos/erros por questão.
+// Questões erradas aparecem com MAIS frequência.
+// Questões dominadas aparecem com MENOS frequência.
+// =============================================
+
+const STORAGE_KEY = 'ccsa_prep_question_history';
+
+/**
+ * Gera um ID único e determinístico para cada questão
+ * baseado no texto do enunciado (term).
+ */
+function getQuestionId(question) {
+    let hash = 0;
+    const str = question.term;
+    for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash |= 0; // Converte para inteiro de 32 bits
+    }
+    return 'q_' + Math.abs(hash).toString(36);
+}
+
+/**
+ * Carrega o histórico completo do localStorage.
+ * Formato: { "q_abc123": { correct: 3, wrong: 1, lastSeen: timestamp }, ... }
+ */
+function loadHistory() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+        console.warn("Erro ao carregar histórico, resetando:", e);
+        return {};
+    }
+}
+
+/**
+ * Salva o histórico atualizado no localStorage.
+ */
+function saveHistory(history) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    } catch (e) {
+        console.warn("Erro ao salvar histórico:", e);
+    }
+}
+
+/**
+ * Registra o resultado de uma questão (acerto ou erro).
+ */
+function recordAnswer(question, wasCorrect) {
+    const history = loadHistory();
+    const id = getQuestionId(question);
+    
+    if (!history[id]) {
+        history[id] = { correct: 0, wrong: 0, lastSeen: 0 };
+    }
+    
+    if (wasCorrect) {
+        history[id].correct++;
+    } else {
+        history[id].wrong++;
+    }
+    history[id].lastSeen = Date.now();
+    
+    saveHistory(history);
+}
+
+/**
+ * Calcula o peso (prioridade) de seleção de cada questão.
+ * 
+ * Lógica:
+ *   - Questão NUNCA VISTA      → peso 5  (prioridade média-alta, explorar conteúdo novo)
+ *   - Questão com MUITOS ERROS → peso 8-15 (prioridade máxima, precisa reforçar)
+ *   - Questão DOMINADA (≥3 acertos consecutivos sem erros recentes) → peso 1 (raramente aparece)
+ *   - Questão com MIX de acertos/erros → peso proporcional aos erros
+ */
+function getQuestionWeight(question, history) {
+    const id = getQuestionId(question);
+    const record = history[id];
+    
+    // Nunca vista → peso médio-alto para garantir que novas questões apareçam
+    if (!record) {
+        return 5;
+    }
+    
+    const { correct, wrong, lastSeen } = record;
+    const total = correct + wrong;
+    
+    // Quanto tempo faz desde a última vez que viu (em horas)
+    const hoursSinceLastSeen = (Date.now() - lastSeen) / (1000 * 60 * 60);
+    
+    // Taxa de erro (0 a 1)
+    const errorRate = total > 0 ? wrong / total : 0;
+    
+    // Questão DOMINADA: acertou ≥3 vezes E taxa de erro < 20%
+    if (correct >= 3 && errorRate < 0.2) {
+        // Quanto mais tempo sem ver, levemente mais provável de aparecer
+        // Mas ainda com peso muito baixo
+        const timeBonus = Math.min(hoursSinceLastSeen / 48, 1); // max +1 após 48h
+        return 0.5 + timeBonus;
+    }
+    
+    // Questão com MUITOS ERROS: prioridade máxima
+    if (wrong >= 2 && errorRate >= 0.5) {
+        // Base 8 + bônus por quantidade de erros (até 15)
+        return Math.min(8 + (wrong * 1.5), 15);
+    }
+    
+    // Questão FRACA: errou pelo menos 1 vez e taxa de erro ≥ 30%
+    if (wrong >= 1 && errorRate >= 0.3) {
+        return 6 + (wrong * 0.5);
+    }
+    
+    // Questão em APRENDIZADO: poucos acertos, sem muitos erros
+    if (correct < 3) {
+        // Ainda precisa praticar mais
+        const decayBonus = Math.min(hoursSinceLastSeen / 24, 2);
+        return 3 + decayBonus;
+    }
+    
+    // Questão razoavelmente conhecida mas não dominada
+    const decayBonus = Math.min(hoursSinceLastSeen / 24, 2);
+    return 2 + decayBonus;
+}
+
+/**
+ * Seleciona questões usando seleção ponderada (weighted random).
+ * Questões com peso maior têm mais chance de serem escolhidas.
+ */
+function selectWeightedQuestions(questions, count, history) {
+    const weighted = questions.map(q => ({
+        question: q,
+        weight: getQuestionWeight(q, history)
+    }));
+    
+    const selected = [];
+    const usedIndices = new Set();
+    
+    const targetCount = Math.min(count, questions.length);
+    
+    for (let i = 0; i < targetCount; i++) {
+        // Calcula peso total das questões ainda disponíveis
+        let totalWeight = 0;
+        for (let j = 0; j < weighted.length; j++) {
+            if (!usedIndices.has(j)) {
+                totalWeight += weighted[j].weight;
+            }
+        }
+        
+        // Sorteia um número aleatório no range do peso total
+        let random = Math.random() * totalWeight;
+        
+        // Encontra a questão correspondente
+        for (let j = 0; j < weighted.length; j++) {
+            if (usedIndices.has(j)) continue;
+            
+            random -= weighted[j].weight;
+            if (random <= 0) {
+                selected.push(weighted[j].question);
+                usedIndices.add(j);
+                break;
+            }
+        }
+    }
+    
+    // Embaralha a ordem final para não ter padrão previsível
+    for (let i = selected.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [selected[i], selected[j]] = [selected[j], selected[i]];
+    }
+    
+    return selected;
+}
+
+/**
+ * Retorna estatísticas do progresso geral para exibir na tela.
+ */
+function getProgressStats() {
+    const history = loadHistory();
+    const totalQuestions = allQuestions.length;
+    
+    let mastered = 0;  // Dominadas (≥3 acertos, <20% erro)
+    let weak = 0;      // Fracas (≥1 erro, ≥30% taxa de erro)
+    let learning = 0;  // Em aprendizado (vistas mas não dominadas)
+    let unseen = 0;    // Nunca vistas
+    
+    allQuestions.forEach(q => {
+        const id = getQuestionId(q);
+        const record = history[id];
+        
+        if (!record) {
+            unseen++;
+            return;
+        }
+        
+        const total = record.correct + record.wrong;
+        const errorRate = total > 0 ? record.wrong / total : 0;
+        
+        if (record.correct >= 3 && errorRate < 0.2) {
+            mastered++;
+        } else if (record.wrong >= 1 && errorRate >= 0.3) {
+            weak++;
+        } else {
+            learning++;
+        }
+    });
+    
+    return { totalQuestions, mastered, weak, learning, unseen };
+}
+
+// =============================================
+// VARIÁVEIS GLOBAIS DO QUIZ
+// =============================================
+
 let targetQuestions = 100;
 let quizQuestions = [];
 let userAnswers = {}; 
@@ -22,7 +239,78 @@ document.addEventListener('DOMContentLoaded', () => {
         alert("Erro fatal: Nenhum arquivo de dados foi carregado ou todos estão vazios. Verifique as tags <script> no seu index.html.");
         return;
     }
+    
+    // Exibe as estatísticas de progresso no lobby
+    renderProgressStats();
 });
+
+/**
+ * Renderiza o badge de estatísticas no lobby.
+ */
+function renderProgressStats() {
+    const stats = getProgressStats();
+    const lobby = document.getElementById('quiz-lobby');
+    
+    // Remove stats anterior se existir
+    const existing = document.getElementById('progress-stats');
+    if (existing) existing.remove();
+    
+    const statsDiv = document.createElement('div');
+    statsDiv.id = 'progress-stats';
+    statsDiv.innerHTML = `
+        <div class="stats-container">
+            <h3 class="stats-title">📊 Seu Progresso</h3>
+            <div class="stats-grid">
+                <div class="stat-item stat-mastered">
+                    <span class="stat-number">${stats.mastered}</span>
+                    <span class="stat-label">Dominadas ✅</span>
+                </div>
+                <div class="stat-item stat-learning">
+                    <span class="stat-number">${stats.learning}</span>
+                    <span class="stat-label">Aprendendo 📖</span>
+                </div>
+                <div class="stat-item stat-weak">
+                    <span class="stat-number">${stats.weak}</span>
+                    <span class="stat-label">Precisam Reforço ⚠️</span>
+                </div>
+                <div class="stat-item stat-unseen">
+                    <span class="stat-number">${stats.unseen}</span>
+                    <span class="stat-label">Novas 🆕</span>
+                </div>
+            </div>
+            <div class="stats-bar-container">
+                <div class="stats-bar">
+                    <div class="stats-bar-fill stats-bar-mastered" style="width: ${(stats.mastered / stats.totalQuestions) * 100}%"></div>
+                    <div class="stats-bar-fill stats-bar-learning" style="width: ${(stats.learning / stats.totalQuestions) * 100}%"></div>
+                    <div class="stats-bar-fill stats-bar-weak" style="width: ${(stats.weak / stats.totalQuestions) * 100}%"></div>
+                </div>
+                <span class="stats-bar-label">${stats.totalQuestions} questões no banco</span>
+            </div>
+            <button onclick="resetProgress()" class="btn-reset" title="Apagar todo o histórico de progresso">🗑️ Resetar Progresso</button>
+        </div>
+    `;
+    
+    // Insere dentro do lobby-card, antes dos botões
+    const lobbyCard = lobby.querySelector('.lobby-card');
+    if (lobbyCard) {
+        const modeSelect = lobbyCard.querySelector('.mode-select');
+        lobbyCard.insertBefore(statsDiv, modeSelect);
+    }
+}
+
+/**
+ * Reseta todo o progresso salvo no localStorage.
+ */
+window.resetProgress = function() {
+    if (confirm('Tem certeza que deseja apagar todo o seu progresso? Isso não pode ser desfeito.')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderProgressStats();
+    }
+}
+
+// =============================================
+// LÓGICA PRINCIPAL DO QUIZ
+// =============================================
 
 // Inicia o simulador a partir da tela de Lobby
 window.initQuiz = function(amount) {
@@ -40,9 +328,9 @@ window.initQuiz = function(amount) {
 }
 
 function startQuiz() {
-    // Mistura (shuffle) todo o banco de questões
-    const shuffledData = [...allQuestions].sort(() => 0.5 - Math.random());
-    quizQuestions = shuffledData.slice(0, targetQuestions);
+    // Carrega o histórico e seleciona questões com peso inteligente
+    const history = loadHistory();
+    quizQuestions = selectWeightedQuestions(allQuestions, targetQuestions, history);
     
     // Mistura as alternativas de cada questão selecionada
     quizQuestions.forEach(item => {
@@ -147,7 +435,12 @@ function handleOptionClick(optionIndex, btnElement) {
     const feedbackArea = document.getElementById('feedback-area');
 
     // 3. Avalia se acertou ou errou na hora
-    if (selectedAnswer === correctAnswer) {
+    const wasCorrect = selectedAnswer === correctAnswer;
+    
+    // 4. REGISTRA no sistema de repetição espaçada
+    recordAnswer(item, wasCorrect);
+
+    if (wasCorrect) {
         // Acertou
         btnElement.classList.add('correct');
         feedbackArea.innerHTML = `<p style="color: #00b32d; font-weight: bold; font-size: 1.1rem;">✅ Resposta Correta!</p>`;
@@ -178,7 +471,7 @@ function handleOptionClick(optionIndex, btnElement) {
         `;
     }
 
-    // 4. Mostra o feedback e o botão de avançar
+    // 5. Mostra o feedback e o botão de avançar
     feedbackArea.classList.remove('hidden');
     document.getElementById('btn-next').classList.remove('hidden');
 }
