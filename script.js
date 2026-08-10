@@ -15,6 +15,11 @@ const vendorDBs = {
         data: typeof dataIllumio !== 'undefined' ? dataIllumio : [],
         name: 'Illumio Core',
         theme: 'theme-illumio'
+    },
+    juniper: {
+        data: typeof dataJuniper !== 'undefined' ? dataJuniper : [],
+        name: 'Juniper Networks',
+        theme: 'theme-juniper'
     }
 };
 
@@ -35,6 +40,8 @@ function selectVendor(vendorId) {
         allQuestions = typeof fullData1 !== 'undefined' ? fullData1 : [];
     } else if (vendorId === 'illumio') {
         allQuestions = typeof dataIllumio !== 'undefined' ? dataIllumio : [];
+    } else if (vendorId === 'juniper') {
+        allQuestions = typeof dataJuniper !== 'undefined' ? dataJuniper : [];
     } else {
         allQuestions = vendorInfo.data;
     }
@@ -168,14 +175,15 @@ async function handleLogin() {
 
 async function handleRegister() {
     if (!supabaseClient) return;
+    const name = document.getElementById('reg-name') ? document.getElementById('reg-name').value : '';
     const email = document.getElementById('reg-email').value;
     const password = document.getElementById('reg-password').value;
     const confirm = document.getElementById('reg-confirm').value;
     const msg = document.getElementById('auth-msg');
     
     // Validações Frontend
-    if (!email || !password) {
-        msg.innerText = "Preencha e-mail e senha.";
+    if (!name || !email || !password) {
+        msg.innerText = "Preencha nome, e-mail e senha.";
         return;
     }
     
@@ -193,7 +201,14 @@ async function handleRegister() {
     
     msg.innerText = "Criando conta...";
     
-    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { full_name: name }
+        }
+    });
+
     if (error) {
         msg.innerText = translateAuthError(error.message);
         return;
@@ -229,13 +244,15 @@ function updateAuthUI() {
         if(quizLobby) quizLobby.classList.add('hidden');
         if(vendorScreen) vendorScreen.classList.remove('hidden');
         
-        const display = document.getElementById('user-email-display');
+        const displayName = currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || 'Usuário';
+        
+        const display = document.getElementById('user-display');
         const displayVendor = document.getElementById('user-display-vendor');
-        if (display) display.innerText = currentUser.email;
-        if (displayVendor) displayVendor.innerText = currentUser.email;
+        if (display) display.innerText = displayName;
+        if (displayVendor) displayVendor.innerText = displayName;
         
         const welcome = document.getElementById('welcome-msg');
-        if (welcome) welcome.innerText = "Bem-vindo de volta, " + currentUser.email.split('@')[0] + "!";
+        if (welcome) welcome.innerText = "Bem-vindo de volta, " + displayName + "!";
         
         if (typeof renderChart === 'function') renderChart();
     } else {
