@@ -55,9 +55,7 @@ function selectVendor(vendorId) {
     document.getElementById('quiz-lobby').classList.remove('hidden');
     
     // Refresh stats based on current vendor questions
-    if(supabaseClient && window.currentUserProgress) {
-        renderProgressStats();
-    }
+    renderProgressStats();
 }
 
 function showVendorScreen() {
@@ -526,8 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
     
-    // Exibe as estatísticas de progresso no lobby
-    renderProgressStats();
+    // Stats serão renderizadas ao selecionar um vendor via selectVendor()
 });
 
 /**
