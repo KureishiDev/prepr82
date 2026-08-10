@@ -2370,15 +2370,15 @@ const dataIllumio = [
       "Define clear labeling and policy rules",
       "pce_fqdn"
     ],
-    "explanation": "pce_fqdn define o Fully Qualified Domain Name do PCE.",
+    "explanation": "Pce_fqdn define o Fully Qualified Domain Name do PCE.",
     "module": "210 API and Workloader",
     "theme": "Specialist",
     "qid": 148,
     "term_pt": "Qual parâmetro define o nome do host do PCE no arquivo runtime_env.yml?",
-    "explanation_pt": "pce_fqdn define o Nome de Domínio Totalmente Qualificado do PCE."
+    "explanation_pt": "Pce_fqdn define o Nome de Domínio Totalmente Qualificado do PCE."
   },
   {
-    "term": "out of 20: What is the function of the 'history' feature in policy management? (Choose 1)",
+    "term": "What is the function of the 'history' feature in policy management? (Choose 1)",
     "def": "To see past versions",
     "options": [
       "90% reduction in the attack surface",
@@ -2391,11 +2391,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 149,
-    "term_pt": "de 20: Qual é a função do elemento “histórico” na gestão de políticas? (Escolha 1)",
+    "term_pt": "Qual é a função do elemento “histórico” na gestão de políticas? (Escolha 1)",
     "explanation_pt": "O recurso de histórico permite visualizar versões anteriores de políticas e comparar diferenças, auxiliando auditorias, rastreabilidade e controle de mudanças."
   },
   {
-    "term": "out of 20: What is a con of using scope-based policies? (Choose 1)",
+    "term": "What is a con of using scope-based policies? (Choose 1)",
     "def": "Restrictive scope limits how broadly rules can be written",
     "options": [
       "Restrictive scope limits how broadly rules can be written",
@@ -2407,11 +2407,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 150,
-    "term_pt": "de 20: Qual é a desvantagem de usar políticas baseadas em escopo? (Escolha 1)",
+    "term_pt": "Qual é a desvantagem de usar políticas baseadas em escopo? (Escolha 1)",
     "explanation_pt": "Escopos muito restritivos limitados à abrangência das regras, dificultando a aplicação de políticas amplas entre ambientes/aplicações."
   },
   {
-    "term": "out of 20: What is a disadvantage of server workloads? (Choose 1)",
+    "term": "What is a disadvantage of server workloads? (Choose 1)",
     "def": "Less flexibility",
     "options": [
       "Public Experimental",
@@ -2423,11 +2423,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 151,
-    "term_pt": "de 20: Qual é a desvantagem das cargas de trabalho do servidor? (Escolha 1)",
+    "term_pt": "Qual é a desvantagem das cargas de trabalho do servidor? (Escolha 1)",
     "explanation_pt": "Os servidores são estáticos e específicos em funções específicas; isso reduz a flexibilidade para mudanças rápidas, ao contrário de endpoints/containers."
   },
   {
-    "term": "out of 20: Why might an organization prefer to use version 22.3 or later of Illumio? (Choose 1)",
+    "term": "Why might an organization prefer to use version 22.3 or later of Illumio? (Choose 1)",
     "def": "Because it can apply policies to external interfaces",
     "options": [
       "latest compatibility matrix",
@@ -2439,11 +2439,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 152,
-    "term_pt": "de 20: Por que uma organização pode preferir usar a versão 22.3 ou posterior do Illumio? (Escolha 1)",
+    "term_pt": "Por que uma organização pode preferir usar a versão 22.3 ou posterior do Illumio? (Escolha 1)",
     "explanation_pt": "A partir da versão 22.3, é possível aplicar políticas também em interfaces externas, ampliando cobertura e proteção."
   },
   {
-    "term": "out of 20: A device transitions from a home network to a corporate VPN, changing its status from external to domain joined. What impact does this have on the applied policies? (Choose 1)",
+    "term": "A device transitions from a home network to a corporate VPN, changing its status from external to domain joined. What impact does this have on the applied policies? (Choose 1)",
     "def": "Domain joined policies will now apply",
     "options": [
       "Switch to using HTTPS",
@@ -2456,11 +2456,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 153,
-    "term_pt": "de 20: um dispositivo faz a transição de uma rede doméstica para uma VPN corporativa, alterando seu status de externo para ingresso no domínio. Que impacto isso tem nas políticas aplicadas? (Escolha 1)",
+    "term_pt": "Um dispositivo faz a transição de uma rede doméstica para uma VPN corporativa, alterando seu status de externo para ingresso no domínio. Que impacto isso tem nas políticas aplicadas? (Escolha 1)",
     "explanation_pt": "Ao entrar no domínio corporativo, as políticas específicas de 'domínio associado' passam a vigorar, garantindo segurança adequada ao novo contexto."
   },
   {
-    "term": "out of 20: What is the primary function of peers updating their firewalls based on new policies? (Choose 1)",
+    "term": "What is the primary function of peers updating their firewalls based on new policies? (Choose 1)",
     "def": "To allow or block specific communications as per the new policy",
     "options": [
       "Private",
@@ -2472,11 +2472,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 154,
-    "term_pt": "de 20: Qual é a principal função dos peers atualizarem seus firewalls com base em novas políticas? (Escolha 1)",
+    "term_pt": "Qual é a principal função dos peers atualizarem seus firewalls com base em novas políticas? (Escolha 1)",
     "explanation_pt": "Atualizações de firewall aplicam-se conforme as regras definidas, permitindo/bloqueando o tráfego conforme a política provisionada."
   },
   {
-    "term": "out of 20: Why are server workloads considered reliable? (Choose 1)",
+    "term": "Why are server workloads considered reliable? (Choose 1)",
     "def": "They are not powered on",
     "options": [
       "off frequently",
@@ -2489,11 +2489,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 155,
-    "term_pt": "de 20: Por que as cargas de trabalho do servidor são consideradas confiáveis? (Escolha 1)",
+    "term_pt": "Por que as cargas de trabalho do servidor são consideradas confiáveis? (Escolha 1)",
     "explanation_pt": "Os servidores permaneceram ligados de forma contínua, garantindo estabilidade e alta disponibilidade para serviços críticos."
   },
   {
-    "term": "out of 20: What troubleshooting steps should be taken if an endpoint VEN consistently fails to receive updated policies? (Choose 1)",
+    "term": "What troubleshooting steps should be taken if an endpoint VEN consistently fails to receive updated policies? (Choose 1)",
     "def": "Check the connectivity between the VEN",
     "options": [
       "Create specific allow rules",
@@ -2507,11 +2507,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 156,
-    "term_pt": "de 20: Quais etapas de solução de problemas devem ser tomadas se um endpoint VEN falhar consistentemente ao receber políticas atualizadas? (Escolha 1)",
+    "term_pt": "Quais etapas de solução de problemas devem ser tomadas se um endpoint VEN falhar consistentemente ao receber políticas atualizadas? (Escolha 1)",
     "explanation_pt": "Sem conectividade ou provisionamento correto, o VEN não sincroniza políticas; verifique esses pontos resolvidos a causa raiz."
   },
   {
-    "term": "out of 20: What do peers do when they receive the new policy from the PCE? (Choose 1)",
+    "term": "What do peers do when they receive the new policy from the PCE? (Choose 1)",
     "def": "Update their firewalls to allow communication",
     "options": [
       "Create specific allow rules",
@@ -2523,11 +2523,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 157,
-    "term_pt": "de 20: O que os pares fazem quando recebem a nova política do PCE? (Escolha 1)",
+    "term_pt": "O que os pares fazem quando recebem a nova política do PCE? (Escolha 1)",
     "explanation_pt": "Os VENs aplicam políticas no firewall do SO, ajustando regras para permitir/bloquear comunicações conforme definido."
   },
   {
-    "term": "out of 20: During a security audit, you discover that a broad scopeless rule has inadvertently allowed more communication than intended. What steps would you take to mitigate this issue? (Choose 1)",
+    "term": "During a security audit, you discover that a broad scopeless rule has inadvertently allowed more communication than intended. What steps would you take to mitigate this issue? (Choose 1)",
     "def": "Replace the scopeless rule with a more restrictive scope-based rule",
     "options": [
       "Environmental Segmentation",
@@ -2539,11 +2539,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 158,
-    "term_pt": "de 20: Durante uma auditoria de segurança, você descobre que uma regra ampla e sem escopo permitiu inadvertidamente mais comunicação do que o pretendido. Que medidas você tomaria para mitigar esse problema? (Escolha 1)",
+    "term_pt": "Durante uma auditoria de segurança, você descobre que uma regra ampla e sem escopo permitiu inadvertidamente mais comunicação do que o pretendido. Que medidas você tomaria para mitigar esse problema? (Escolha 1)",
     "explanation_pt": "Regras sem escopo são muito amplas; substitua-as por regras com escopo restrito à aplicação de rótulos/ambientes corretos."
   },
   {
-    "term": "out of 20: What should you do to make changes to rulesets, IP lists, services, and secure connect settings effective? (Choose 1)",
+    "term": "What should you do to make changes to rulesets, IP lists, services, and secure connect settings effective? (Choose 1)",
     "def": "Provision the changes",
     "options": [
       "Intra-Scope Rules",
@@ -2555,11 +2555,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 159,
-    "term_pt": "de 20: O que você deve fazer para tornar efetivas as alterações em conjuntos de regras, listas de IP, serviços e configurações de conexão segura? (Escolha 1)",
+    "term_pt": "O que você deve fazer para tornar efetivas as alterações em conjuntos de regras, listas de IP, serviços e configurações de conexão segura? (Escolha 1)",
     "explanation_pt": "Salvar não basta; é necessário provisionar para enviar e aplicar alterações às cargas de trabalho/VENs."
   },
   {
-    "term": "out of 20: Why is it important to know whether an interface is domain joined or external when applying policies? (Choose 1)",
+    "term": "Why is it important to know whether an interface is domain joined or external when applying policies? (Choose 1)",
     "def": "Because different policies may need to be applied based on the interface status",
     "options": [
       "Cloud setups",
@@ -2571,11 +2571,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 160,
-    "term_pt": "de 20: Por que é importante saber se uma interface é associada ao domínio ou externa ao aplicar políticas? (Escolha 1)",
+    "term_pt": "Por que é importante saber se uma interface é associada ao domínio ou externa ao aplicar políticas? (Escolha 1)",
     "explanation_pt": "O status da interface determina políticas específicas (corporativa vs. externa), garantindo proteção adequada ao contexto."
   },
   {
-    "term": "out of 20: How would you optimize the policy update process for a network with a high number of frequently moving endpoints? (Choose 1)",
+    "term": "How would you optimize the policy update process for a network with a high number of frequently moving endpoints? (Choose 1)",
     "def": "Implement more frequent",
     "options": [
       "automated policy checks",
@@ -2589,11 +2589,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 161,
-    "term_pt": "de 20: Como você otimizaria o processo de atualização de políticas para uma rede com um grande número de endpoints em movimento frequente? (Escolha 1)",
+    "term_pt": "Como você otimizaria o processo de atualização de políticas para uma rede com um grande número de endpoints em movimento frequente? (Escolha 1)",
     "explanation_pt": "Automatizar e aumentar a frequência de verificação/atualização garante que endpoints móveis recebam políticas atuais."
   },
   {
-    "term": "out of 20: After a VEN goes offline and then comes back online, what steps must the PCE take to reinstate trust? (Choose 1)",
+    "term": "After a VEN goes offline and then comes back online, what steps must the PCE take to reinstate trust? (Choose 1)",
     "def": "Rebuild the policy for the data center to accept inbound requests",
     "options": [
       "update peers that the workload is trusted again",
@@ -2606,11 +2606,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 162,
-    "term_pt": "de 20: Depois que um VEN fica offline e depois volta a ficar online, que medidas o PCE deve tomar para restabelecer a confiança? (Escolha 1)",
+    "term_pt": "Depois que um VEN fica offline e depois volta a ficar online, que medidas o PCE deve tomar para restabelecer a confiança? (Escolha 1)",
     "explanation_pt": "O PCE precisa ressincronizar políticas e informar aos pares que a carga de trabalho foi entregue de forma confiável, restabelecendo comunicações."
   },
   {
-    "term": "out of 20: How does the Get-NetConnectionProfile command relate to applying policies in Illumio? (Choose 1)",
+    "term": "How does the Get-NetConnectionProfile command relate to applying policies in Illumio? (Choose 1)",
     "def": "It lists interfaces as PUBLIC",
     "options": [
       "Investigate errors reported by the VEN during policy application.",
@@ -2623,11 +2623,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 163,
-    "term_pt": "de 20: Como o comando Get-NetConnectionProfile se relaciona com a aplicação de políticas no Illumio? (Escolha 1)",
+    "term_pt": "Como o comando Get-NetConnectionProfile se relaciona com a aplicação de políticas no Illumio? (Escolha 1)",
     "explanation_pt": "O comando exibe perfis (PÚBLICO/PRIVADO/DOMÍNIO); saber quais são PUBLIC ajuda a aplicar políticas mais restritivas."
   },
   {
-    "term": "out of 20: What benefit do endpoint workloads offer in terms of usage patterns? (Choose 1)",
+    "term": "What benefit do endpoint workloads offer in terms of usage patterns? (Choose 1)",
     "def": "Dynamic usage",
     "options": [
       "Create specific allow rules for inbound",
@@ -2639,11 +2639,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 164,
-    "term_pt": "de 20: Que benefícios as cargas de trabalho de endpoint oferecem em termos de padrões de uso? (Escolha 1)",
+    "term_pt": "Que benefícios as cargas de trabalho de endpoint oferecem em termos de padrões de uso? (Escolha 1)",
     "explanation_pt": "Os endpoints mudam frequentemente de rede/local, exigindo políticas adaptativas; por isso, o uso é sonoro."
   },
   {
-    "term": "out of 20: You have made several policy changes, but traffic is still not being blocked as expected. What should you check first? (Choose 1)",
+    "term": "You have made several policy changes, but traffic is still not being blocked as expected. What should you check first? (Choose 1)",
     "def": "If the changes are in draft mode or pending provisioning",
     "options": [
       "Ruleset Viewer",
@@ -2655,11 +2655,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 165,
-    "term_pt": "de 20: Você fez diversas alterações na política, mas o tráfego ainda não está sendo bloqueado conforme o esperado. O que você deve verificar primeiro? (Escolha 1)",
+    "term_pt": "Você fez diversas alterações na política, mas o tráfego ainda não está sendo bloqueado conforme o esperado. O que você deve verificar primeiro? (Escolha 1)",
     "explanation_pt": "Sem provisionamento, mudanças permanecem como rascunho e não surtem efeito nas cargas de trabalho."
   },
   {
-    "term": "out of 20: What primary advantage do endpoint workloads have over server workloads in terms of connectivity? (Choose 1)",
+    "term": "What primary advantage do endpoint workloads have over server workloads in terms of connectivity? (Choose 1)",
     "def": "Greater mobility",
     "options": [
       "ease of connectivity",
@@ -2672,11 +2672,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 166,
-    "term_pt": "de 20: Qual a principal vantagem que as cargas de trabalho de endpoint têm sobre as cargas de trabalho de servidor em termos de conectividade? (Escolha 1)",
+    "term_pt": "Qual a principal vantagem que as cargas de trabalho de endpoint têm sobre as cargas de trabalho de servidor em termos de conectividade? (Escolha 1)",
     "explanation_pt": "Endpoints alternam entre redes (casa, VPN, pública) com facilidade, oferecendo mobilidade e conectividade flexível."
   },
   {
-    "term": "out of 20: A new critical workload requires strict security rules immediately upon pairing. How do you ensure it adheres to the latest policy configurations? (Choose 1)",
+    "term": "A new critical workload requires strict security rules immediately upon pairing. How do you ensure it adheres to the latest policy configurations? (Choose 1)",
     "def": "Provision the current policy version",
     "options": [
       "Create specific allow rules",
@@ -2688,11 +2688,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 167,
-    "term_pt": "de 20: Uma nova carga de trabalho crítica exige regras de segurança rígidas imediatamente após o emparelhamento. Como você garante que ele cumpra as configurações de política mais recentes? (Escolha 1)",
+    "term_pt": "Uma nova carga de trabalho crítica exige regras de segurança rígidas imediatamente após o emparelhamento. Como você garante que ele cumpra as configurações de política mais recentes? (Escolha 1)",
     "explanation_pt": "Provisionar garantir que a carga de trabalho recém-pareada receba e aplique imediatamente a versão mais recente das políticas."
   },
   {
-    "term": "out of 20: A laptop frequently switches between being on a corporate network and public networks. How should policies be configured in Illumio to handle this dynamic environment? (Choose 1)",
+    "term": "A laptop frequently switches between being on a corporate network and public networks. How should policies be configured in Illumio to handle this dynamic environment? (Choose 1)",
     "def": "Use the 'Both' rule option to apply policies to both domain joined",
     "options": [
       "Use the 'Both' rule option to apply policies to both domain joined",
@@ -2705,11 +2705,11 @@ const dataIllumio = [
     "module": "150 Policy Management II and Endpoint",
     "theme": "Specialist",
     "qid": 168,
-    "term_pt": "de 20: Um laptop alterna frequentemente entre estar em uma rede corporativa e em redes públicas. Como as políticas devem ser configuradas no Illumio para lidar com esse ambiente dinâmico? (Escolha 1)",
+    "term_pt": "Um laptop alterna frequentemente entre estar em uma rede corporativa e em redes públicas. Como as políticas devem ser configuradas no Illumio para lidar com esse ambiente dinâmico? (Escolha 1)",
     "explanation_pt": "A opção 'Ambos' garante aplicação consistente de políticas em interfaces corporativas e externas, evitando lacunas de segurança."
   },
   {
-    "term": "out of 20: What is the advantage of using built-in roles with global scopes in Illumio? (Choose 1)",
+    "term": "What is the advantage of using built-in roles with global scopes in Illumio? (Choose 1)",
     "def": "They simplify the initial setup",
     "options": [
       "Tier-to-Tier Segmentation",
@@ -2722,11 +2722,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 169,
-    "term_pt": "de 20: Qual é a vantagem de usar funções integradas com escopos globais no Illumio? (Escolha 1)",
+    "term_pt": "Qual é a vantagem de usar funções integradas com escopos globais no Illumio? (Escolha 1)",
     "explanation_pt": "Funções integradas com escopos globais agilizam a configuração inicial e fornecem tarefas padronizadas, reduzindo erros e tempo de implantação."
   },
   {
-    "term": "out of 20: A Ruleset Provisioner and Workload Manager needs to manage a new set of workloads but finds they lack access. What should be checked or modified? (Choose 1)",
+    "term": "A Ruleset Provisioner and Workload Manager needs to manage a new set of workloads but finds they lack access. What should be checked or modified? (Choose 1)",
     "def": "Their assigned scopes to include the new workloads",
     "options": [
       "Intra-Scope Rules",
@@ -2738,11 +2738,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 170,
-    "term_pt": "de 20: Um provedor de conjunto de regras e um gerenciador de carga de trabalho precisam gerenciar um novo conjunto de cargas de trabalho, mas descobre que não têm acesso. O que deve ser verificado ou modificado? (Escolha 1)",
+    "term_pt": "Um provedor de conjunto de regras e um gerenciador de carga de trabalho precisam gerenciar um novo conjunto de cargas de trabalho, mas descobre que não têm acesso. O que deve ser verificado ou modificado? (Escolha 1)",
     "explanation_pt": "O acesso depende dos escopos; incluir as novas cargas de trabalho no escopo do usuário habilitado a gestão sem concessão de privilégios extraordinários."
   },
   {
-    "term": "out of 20: An IT team wants to ensure that only senior IT professionals can write security rules, while junior staff can only monitor. How should this be configured in the Illumio platform? (Choose 1)",
+    "term": "An IT team wants to ensure that only senior IT professionals can write security rules, while junior staff can only monitor. How should this be configured in the Illumio platform? (Choose 1)",
     "def": "Configure custom roles with appropriate scopes for each group",
     "options": [
       "Create specific allow rules",
@@ -2754,11 +2754,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 171,
-    "term_pt": "de 20: Uma equipe de TI deseja garantir que apenas profissionais seniores de TI possam escrever regras de segurança, enquanto a equipe júnior só possa monitorar. Como isso deve ser configurado na plataforma Illumio? (Escolha 1)",
+    "term_pt": "Uma equipe de TI deseja garantir que apenas profissionais seniores de TI possam escrever regras de segurança, enquanto a equipe júnior só possa monitorar. Como isso deve ser configurado na plataforma Illumio? (Escolha 1)",
     "explanation_pt": "Funções personalizadas permitem permissões: escrita para idosos e leitura/monitoramento para juniores, cada um com seu escopo."
   },
   {
-    "term": "out of 20: Which role limits a user to only change their Profile settings, generate read-only API Keys and have viewing privileges in the PCE Web UI? (Choose 1)",
+    "term": "Which role limits a user to only change their Profile settings, generate read-only API Keys and have viewing privileges in the PCE Web UI? (Choose 1)",
     "def": "Global Viewer",
     "options": [
       "Create specific allow rules",
@@ -2770,11 +2770,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 172,
-    "term_pt": "de 20: Qual função limita um usuário a alterar apenas suas configurações de perfil, gerar chaves de API somente leitura e ter privilégios de visualização na UI da Web do PCE? (Escolha 1)",
+    "term_pt": "Qual função limita um usuário a alterar apenas suas configurações de perfil, gerar chaves de API somente leitura e ter privilégios de visualização na UI da Web do PCE? (Escolha 1)",
     "explanation_pt": "Global Viewer fornece visibilidade e ajustes de perfil, sem capacidade de editar políticas ou objetos."
   },
   {
-    "term": "out of 20: When assigning roles in the Illumio platform, why is it important to configure custom role assignments? (Choose 1)",
+    "term": "When assigning roles in the Illumio platform, why is it important to configure custom role assignments? (Choose 1)",
     "def": "To ensure each user has access to the appropriate resources",
     "options": [
       "To ensure each user has access to the appropriate resources",
@@ -2786,11 +2786,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 173,
-    "term_pt": "de 20: Ao atribuir funções na plataforma Illumio, por que é importante configurar atribuições de funções personalizadas? (Escolha 1)",
+    "term_pt": "Ao atribuir funções na plataforma Illumio, por que é importante configurar atribuições de funções personalizadas? (Escolha 1)",
     "explanation_pt": "Segue o princípio de menores privilégios, garantindo que cada usuário tenha somente os acessos necessários."
   },
   {
-    "term": "out of 20: A junior-level security administrator is assigned to manage VEN software but accidentally has provisioning policy change permissions. What potential risk does this pose? (Choose 1)",
+    "term": "A junior-level security administrator is assigned to manage VEN software but accidentally has provisioning policy change permissions. What potential risk does this pose? (Choose 1)",
     "def": "Unauthorized policy changes",
     "options": [
       "Adjust segmentation rules",
@@ -2802,11 +2802,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 174,
-    "term_pt": "de 20: Um administrador de segurança de nível júnior é designado para gerenciar o software VEN, mas acidentalmente tem permissões de provisionamento para alteração de política. Que risco potencial isso representa? (Escolha 1)",
+    "term_pt": "Um administrador de segurança de nível júnior é designado para gerenciar o software VEN, mas acidentalmente tem permissões de provisionamento para alteração de política. Que risco potencial isso representa? (Escolha 1)",
     "explanation_pt": "O provisionamento incorreto pode aplicar regras indevidas, abrindo brechas ou causando interferências."
   },
   {
-    "term": "out of 20: What does SSO stand for and what is its purpose?",
+    "term": "What does SSO stand for and what is its purpose?",
     "def": "Single Sign-On",
     "options": [
       "Session token",
@@ -2819,11 +2819,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 175,
-    "term_pt": "de 20: O que significa SSO e qual é a sua finalidade?",
+    "term_pt": "O que significa SSO e qual é a sua finalidade?",
     "explanation_pt": "O SSO permite autenticação única para várias aplicações, melhorando a experiência e diversas credenciais."
   },
   {
-    "term": "out of 20: Why would an organization use the 'Monitor a specific group of workloads' privilege for certain users? (Choose 1)",
+    "term": "Why would an organization use the 'Monitor a specific group of workloads' privilege for certain users? (Choose 1)",
     "def": "To restrict their access to only the necessary workloads",
     "options": [
       "To restrict their access to only the necessary workloads",
@@ -2835,11 +2835,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 176,
-    "term_pt": "de 20: Por que uma organização usaria o privilégio 'Monitorar um grupo específico de cargas de trabalho' para determinados usuários? (Escolha 1)",
+    "term_pt": "Por que uma organização usaria o privilégio 'Monitorar um grupo específico de cargas de trabalho' para determinados usuários? (Escolha 1)",
     "explanation_pt": "Limita a visibilidade dos usuários a um subconjunto de cargas de trabalho para auditoria/monitoramento, alinhado ao menor privilégio."
   },
   {
-    "term": "out of 20: An organization uses a corporate IdP for authentication. They need to ensure only specific groups can access certain resources. How should this be managed in Illumio? (Choose 1)",
+    "term": "An organization uses a corporate IdP for authentication. They need to ensure only specific groups can access certain resources. How should this be managed in Illumio? (Choose 1)",
     "def": "Configure access roles based on IdP group membership",
     "options": [
       "Configure access roles based on IdP group membership",
@@ -2851,11 +2851,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 177,
-    "term_pt": "de 20: Uma organização usa um IdP corporativo para autenticação. Eles precisam garantir que apenas grupos específicos possam acessar determinados recursos. Como isso deve ser gerenciado no Illumio? (Escolha 1)",
+    "term_pt": "Uma organização usa um IdP corporativo para autenticação. Eles precisam garantir que apenas grupos específicos possam acessar determinados recursos. Como isso deve ser gerenciado no Illumio? (Escolha 1)",
     "explanation_pt": "Mapear grupos do IdP para funções no PCE automatiza e padroniza permissões conforme diretórios corporativos."
   },
   {
-    "term": "out of 20: If an IT professional needs to manage workloads in a specific environment, what principle should be applied? (Choose 1)",
+    "term": "If an IT professional needs to manage workloads in a specific environment, what principle should be applied? (Choose 1)",
     "def": "Least required privilege",
     "options": [
       "They simplify the initial setup",
@@ -2867,11 +2867,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 178,
-    "term_pt": "de 20: Se um profissional de TI precisar gerenciar cargas de trabalho em um ambiente específico, qual princípio deverá ser aplicado? (Escolha 1)",
+    "term_pt": "Se um profissional de TI precisar gerenciar cargas de trabalho em um ambiente específico, qual princípio deverá ser aplicado? (Escolha 1)",
     "explanation_pt": "Conceda apenas as missões de controle para reduzir a superfície de ataque e o risco operacional."
   },
   {
-    "term": "out of 20: To grant full rule-writing privileges within a scope while restricting access to specific features and internet connectivity, which role would you assign? (Choose 1)",
+    "term": "To grant full rule-writing privileges within a scope while restricting access to specific features and internet connectivity, which role would you assign? (Choose 1)",
     "def": "Limited Ruleset Manager",
     "options": [
       "Environmental Segmentation",
@@ -2883,11 +2883,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 179,
-    "term_pt": "de 20: Para conceder privilégios totais de redação de regras dentro de um escopo e, ao mesmo tempo, restringir o acesso a recursos específicos e à conectividade com a Internet, que função você atribuiria? (Escolha 1)",
+    "term_pt": "Para conceder privilégios totais de redação de regras dentro de um escopo e, ao mesmo tempo, restringir o acesso a recursos específicos e à conectividade com a Internet, que função você atribuiria? (Escolha 1)",
     "explanation_pt": "Permite escrita de regras dentro do escopo, sem acesso irrestrito a outras funcionalidades/globais."
   },
   {
-    "term": "out of 20: Which role can only view Rulesets and Rules within their assigned application scope, without editing capabilities? (Choose 1)",
+    "term": "Which role can only view Rulesets and Rules within their assigned application scope, without editing capabilities? (Choose 1)",
     "def": "Ruleset Viewer",
     "options": [
       "Environmental Segmentation",
@@ -2899,11 +2899,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 180,
-    "term_pt": "de 20: Qual função só pode visualizar conjuntos de regras e regras dentro do escopo de aplicativo atribuído, sem recursos de edição? (Escolha 1)",
+    "term_pt": "Qual função só pode visualizar conjuntos de regras e regras dentro do escopo de aplicativo atribuído, sem recursos de edição? (Escolha 1)",
     "explanation_pt": "Papel de visualização restrito ao escopo, sem capacidade de edição, útil para auditorias monitoradas."
   },
   {
-    "term": "out of 20: A user reports that they are unable to access certain workloads despite having the Full Ruleset Manager role. What could be a possible reason? (Choose 1)",
+    "term": "A user reports that they are unable to access certain workloads despite having the Full Ruleset Manager role. What could be a possible reason? (Choose 1)",
     "def": "The scope of the role does not include the specific workloads",
     "options": [
       "Intra-Scope Rules",
@@ -2915,11 +2915,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 181,
-    "term_pt": "de 20: um usuário relata que não consegue acessar determinadas cargas de trabalho, apesar de ter a função Full Ruleset Manager. Qual poderia ser uma possível razão? (Escolha 1)",
+    "term_pt": "Um usuário relata que não consegue acessar determinadas cargas de trabalho, apesar de ter a função Full Ruleset Manager. Qual poderia ser uma possível razão? (Escolha 1)",
     "explanation_pt": "Sem escopo cobrindo as cargas de trabalho, as permissões do papel não se aplicam e o acesso é negado."
   },
   {
-    "term": "out of 20: A security audit reveals that multiple users have more privileges than necessary. What immediate action should be taken to enhance security? (Choose 1)",
+    "term": "A security audit reveals that multiple users have more privileges than necessary. What immediate action should be taken to enhance security? (Choose 1)",
     "def": "Implement the principle of least privilege",
     "options": [
       "Implement the principle of least privilege",
@@ -2931,11 +2931,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 182,
-    "term_pt": "de 20: Uma auditoria de segurança revela que vários usuários têm mais privilégios do que o necessário. Que medidas imediatas devem ser tomadas para aumentar a segurança? (Escolha 1)",
+    "term_pt": "Uma auditoria de segurança revela que vários usuários têm mais privilégios do que o necessário. Que medidas imediatas devem ser tomadas para aumentar a segurança? (Escolha 1)",
     "explanation_pt": "Reduzir as instruções aos mínimos necessários para melhorar a postura de segurança imediatamente."
   },
   {
-    "term": "out of 20: What does RBAC stand for in the context of the Illumio platform? (Choose 1)",
+    "term": "What does RBAC stand for in the context of the Illumio platform? (Choose 1)",
     "def": "Role-Based Access Control",
     "options": [
       "Implement nano -segmentation",
@@ -2947,11 +2947,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 183,
-    "term_pt": "de 20: O que significa RBAC no contexto da plataforma Illumio? (Escolha 1)",
+    "term_pt": "O que significa RBAC no contexto da plataforma Illumio? (Escolha 1)",
     "explanation_pt": "Modelo que atribui atribuições por função, simplificando gestão e alinhando com menor privilégio."
   },
   {
-    "term": "out of 20: How should roles and scopes be combined to support secure access for IT teams? (Choose 1)",
+    "term": "How should roles and scopes be combined to support secure access for IT teams? (Choose 1)",
     "def": "Configure RBAC roles with specific scopes",
     "options": [
       "Configure RBAC roles with specific scopes",
@@ -2963,11 +2963,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 184,
-    "term_pt": "de 20: Como as funções e escopos devem ser combinados para oferecer suporte ao acesso seguro para equipes de TI? (Escolha 1)",
+    "term_pt": "Como as funções e escopos devem ser combinados para oferecer suporte ao acesso seguro para equipes de TI? (Escolha 1)",
     "explanation_pt": "As funções definem o que o usuário pode fazer; escopos definem onde podemos fazer, criando controle granular."
   },
   {
-    "term": "out of 20: Which role has full rule-writing privileges within their scope? (Choose 1)",
+    "term": "Which role has full rule-writing privileges within their scope? (Choose 1)",
     "def": "Ruleset Manager",
     "options": [
       "Tier-to-Tier Segmentation",
@@ -2979,11 +2979,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 185,
-    "term_pt": "de 20: Qual função tem privilégios totais de redação de regras dentro de seu escopo? (Escolha 1)",
+    "term_pt": "Qual função tem privilégios totais de redação de regras dentro de seu escopo? (Escolha 1)",
     "explanation_pt": "Concede criação/edição de regras dentro do escopo atribuído, sem acesso global ilimitado."
   },
   {
-    "term": "out of 20: To ensure a user can only manage their Profile settings and not alter any resources, which role should they be given? (Choose 1)",
+    "term": "To ensure a user can only manage their Profile settings and not alter any resources, which role should they be given? (Choose 1)",
     "def": "Global Viewer",
     "options": [
       "Global Viewer",
@@ -2995,11 +2995,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 186,
-    "term_pt": "de 20: Para garantir que um usuário possa apenas gerenciar as configurações do seu perfil e não alterar nenhum recurso, que função ele deve receber? (Escolha 1)",
+    "term_pt": "Para garantir que um usuário possa apenas gerenciar as configurações do seu perfil e não alterar nenhum recurso, que função ele deve receber? (Escolha 1)",
     "explanation_pt": "Visão global em modo leitura e ajustes de perfil, sem alterar recursos ou políticas."
   },
   {
-    "term": "out of 20: What must be done to limit a person to Ruleset View with a particular scope? (Choose 1)",
+    "term": "What must be done to limit a person to Ruleset View with a particular scope? (Choose 1)",
     "def": "Remove the Global Viewer privilege",
     "options": [
       "Intra-Scope Rules",
@@ -3011,11 +3011,11 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 187,
-    "term_pt": "de 20: O que deve ser feito para limitar uma pessoa à Visualização do conjunto de regras com um escopo específico? (Escolha 1)",
+    "term_pt": "O que deve ser feito para limitar uma pessoa à Visualização do conjunto de regras com um escopo específico? (Escolha 1)",
     "explanation_pt": "O Global Viewer concede ampla visibilidade. Para limitar a visualização ao escopo, remova o Global Viewer e aplique um papel de visualização escolhido (ex.: Ruleset Viewer)."
   },
   {
-    "term": "out of 20: Which role would be most suitable for someone responsible for provisioning IP Lists and label groups but not managing Rulesets? (Choose 1)",
+    "term": "Which role would be most suitable for someone responsible for provisioning IP Lists and label groups but not managing Rulesets? (Choose 1)",
     "def": "Global Policy Object Provisioner",
     "options": [
       "Global Policy Object Provisioner",
@@ -3027,7 +3027,7 @@ const dataIllumio = [
     "module": "160 User Administration",
     "theme": "Specialist",
     "qid": 188,
-    "term_pt": "de 20: Qual função seria mais adequada para alguém responsável pelo provisionamento de listas de IP e grupos de rótulos, mas não pelo gerenciamento de conjuntos de regras? (Escolha 1)",
+    "term_pt": "Qual função seria mais adequada para alguém responsável pelo provisionamento de listas de IP e grupos de rótulos, mas não pelo gerenciamento de conjuntos de regras? (Escolha 1)",
     "explanation_pt": "Permite provisionar objetos de política (listas de IP/grupos de rótulos) sem gerenciar conjuntos de regras, alinhados ao menor privilégio."
   }
 ];

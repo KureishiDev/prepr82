@@ -28,6 +28,7 @@
             <img src="logo-multivendor.png" alt="Logo Principal" class="logo-img logo-multivendor" style="height: 35px;">
             <img src="check-point-logo.png" alt="Logo Check Point" class="logo-img logo-checkpoint" style="height: 35px; display: none;">
             <img src="logo-illumio.png" alt="Logo Illumio" class="logo-img logo-illumio" style="height: 35px; display: none;">
+            <img src="logo-juniper.png" alt="Logo Juniper" class="logo-img logo-juniper" style="height: 35px; display: none;">
             <span class="logo">Simulados<span> - Multi Vendor</span></span>
         </div>
     </nav>
@@ -44,22 +45,23 @@
                 </div>
 
                 <!-- Form de Login -->
-                <div id="form-login">
-                    <input type="email" id="login-email" class="auth-input" placeholder="Seu e-mail">
-                    <input type="password" id="login-password" class="auth-input" placeholder="Sua senha">
-                    <button onclick="handleLogin()" class="btn-translate auth-submit" style="background: var(--accent); color: white; border: none; width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">Acessar Plataforma</button>
-                </div>
+                <form id="form-login" onsubmit="event.preventDefault(); handleLogin();">
+                    <input type="email" id="login-email" name="username" class="auth-input" placeholder="Seu e-mail" autocomplete="username" required>
+                    <input type="password" id="login-password" name="password" class="auth-input" placeholder="Sua senha" autocomplete="current-password" required>
+                    <button type="submit" id="btn-login-submit" class="btn-translate auth-submit" style="background: var(--accent); color: white; border: none; width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">Acessar Plataforma</button>
+                </form>
 
                 <!-- Form de Cadastro -->
-                <div id="form-register" class="hidden">
-                    <input type="email" id="reg-email" class="auth-input" placeholder="Seu e-mail">
-                    <input type="password" id="reg-password" class="auth-input" placeholder="Sua Senha" required>
+                <form id="form-register" class="hidden" onsubmit="event.preventDefault(); handleRegister();">
+                    <input type="text" id="reg-name" name="name" class="auth-input" placeholder="Seu Nome Completo" autocomplete="name" required>
+                    <input type="email" id="reg-email" name="username" class="auth-input" placeholder="Seu e-mail" autocomplete="username" required>
+                    <input type="password" id="reg-password" name="password" class="auth-input" placeholder="Sua Senha" autocomplete="new-password" required>
                     <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: -10px; margin-bottom: 15px; text-align: left; padding-left: 5px;">
                         Mínimo de 8 caracteres, 1 maiúscula, 1 número e 1 caractere especial.
                     </p>
-                    <input type="password" id="reg-confirm" class="auth-input" placeholder="Confirme sua Senha" required>
-                    <button onclick="handleRegister()" class="btn-translate auth-submit" style="background: var(--accent); color: white; border: none; width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">Criar Conta</button>
-                </div>
+                    <input type="password" id="reg-confirm" name="confirm-password" class="auth-input" placeholder="Confirme sua Senha" autocomplete="new-password" required>
+                    <button type="submit" id="btn-register-submit" class="btn-translate auth-submit" style="background: var(--accent); color: white; border: none; width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">Criar Conta</button>
+                </form>
 
                 <p id="auth-msg"></p>
             </div>
@@ -72,13 +74,13 @@
                 <button onclick="handleLogout()">Sair da Conta</button>
             </div>
             <div class="lobby-card dashboard-card">
-                <h1 id="welcome-msg" style="margin-bottom: 5px;">Bem-vindo de volta!</h1>
-                <p style="margin-bottom: 20px;">Acompanhe seu desempenho e escolha um simulado abaixo.</p>
+                <h1 id="welcome-msg" style="margin-bottom: 5px; text-align: center;">Bem-vindo de volta!</h1>
+                <p style="margin-bottom: 20px; text-align: center;">Acompanhe seu desempenho e escolha um simulado abaixo.</p>
 
                 <!-- LINK PARA BASE DE CONHECIMENTO / SHAREPOINT (Centralizado em cima do gráfico) -->
                 <div style="display: flex; justify-content: center; margin-bottom: 15px;">
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-translate" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-size: 0.95rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border);" title="Acessar Documentação no SharePoint">
-                        <i class="ph ph-book-open" style="font-size: 1.1rem; color: var(--accent);"></i> Base de Conhecimento (SharePoint)
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-translate" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-size: 0.95rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border);" title="Acessar Documentação no SharePoint (Em Desenvolvimento)">
+                        <i class="ph ph-book-open" style="font-size: 1.1rem; color: var(--accent);"></i> Base de Conhecimento - SharePoint (Em Dev)
                     </a>
                 </div>
                 
@@ -88,7 +90,7 @@
 
                 <hr style="border: 0; height: 1px; background: var(--border); margin: 30px 0;">
 
-                <h2>Selecione o <span style="color: var(--accent);">Simulado</span></h2>
+                <h2 style="text-align: center;">Selecione o <span style="color: var(--accent);">Simulado</span></h2>
                 <div class="mode-select" style="margin-top: 15px;">
                     <button class="mode-btn" onclick="selectVendor('checkpoint')">
                         <img src="check-point-logo.png" alt="Check Point Logo" style="height: 38px; margin-bottom: 6px; object-fit: contain;">
@@ -99,6 +101,11 @@
                         <img src="logo-illumio.png" alt="Illumio Logo" style="height: 38px; margin-bottom: 6px; object-fit: contain;">
                         <strong>Illumio</strong>
                         <span class="desc">Core (188 Questões)</span>
+                    </button>
+                    <button class="mode-btn" onclick="selectVendor('juniper')">
+                        <img src="logo-juniper.png" alt="Juniper Logo" style="height: 38px; margin-bottom: 6px; object-fit: contain;">
+                        <strong>Juniper</strong>
+                        <span class="desc">JNCIA / JNCIS (Em Breve)</span>
                     </button>
                 </div>
             </div>
@@ -112,20 +119,21 @@
                 <button onclick="handleLogout()">Sair</button>
             </div>
             <div class="lobby-card" style="position: relative;">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                    <h1 id="vendor-title" style="margin:0;">Simulador <span style="color: var(--accent);">CCSA R82</span></h1>
-                    <!-- LINK PARA BASE DE CONHECIMENTO / SHAREPOINT -->
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-translate" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 0.85rem;" title="Acessar Documentação no SharePoint">
-                        <i class="ph ph-book-open" style="color: var(--accent);"></i> Base de Conhecimento
+                <h1 id="vendor-title" style="margin-bottom: 15px; text-align: center;">Simulador <span style="color: var(--accent);">CCSA R82</span></h1>
+                
+                <!-- LINK PARA BASE DE CONHECIMENTO / SHAREPOINT (Centralizado) -->
+                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-translate" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-size: 0.95rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border);" title="Acessar Documentação no SharePoint (Em Desenvolvimento)">
+                        <i class="ph ph-book-open" style="font-size: 1.1rem; color: var(--accent);"></i> Base de Conhecimento (Em Dev)
                     </a>
                 </div>
                 
                 <!-- PAINEL DE ESTATÍSTICAS (Spaced Repetition) -->
                 <div id="progress-stats"></div>
 
-                <p style="margin-top:20px;">Selecione a quantidade de questões para treinar:</p>
+                <p style="margin-top:20px; text-align: center;">Selecione a quantidade de questões para treinar:</p>
                 
-                <div class="author-box" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin: 25px 0; text-align: left; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                <div class="author-box" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin: 25px 0; text-align: center; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
                     <strong style="color: var(--text-primary);">Desenvolvido por Vinicius Kureishi</strong><br><br>
                     Uma iniciativa comunitária e sem fins lucrativos. O objetivo é fornecer um ambiente de simulação com foco em alta performance e retenção técnica.<br><br>
                     <strong style="color: var(--accent);">⚠️ AVISO IMPORTANTE:</strong> Este projeto <strong>NÃO É UM DUMP!</strong> As questões presentes aqui são simulações com estrutura, temas e níveis de dificuldade similares aos das provas reais, destinadas exclusivamente ao aprendizado ético.
