@@ -3,84 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador CCSA R82 - Check Point</title>
+    <title>Simulados - Multi Vendor</title>
     
     <link rel="icon" type="image/png" href="logoi.png">
-    <meta name="description" content="Simulador de Exame para Certificação Check Point CCSA R82.">
-
+    <meta name="description" content="Simulador de Exame Multi-Vendor.">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
 
     <nav class="navbar">
         <div class="nav-container">
-            <img src="check-point-logo.png" alt="Logo Check Point" class="cp-logo">
-            <div class="logo">CCSA_Prep_</div>
+            <!-- Espaços para logos -->
+            <img src="logo-multivendor.png" alt="Logo Principal" class="logo-img logo-multivendor" style="height: 35px;">
+            <img src="check-point-logo.png" alt="Logo Check Point" class="logo-img logo-checkpoint" style="height: 35px; display: none;">
+            <img src="logo-illumio.png" alt="Logo Illumio" class="logo-img logo-illumio" style="height: 35px; display: none;">
+            <span class="logo">Simulados<span> - Multi Vendor</span></span>
         </div>
     </nav>
 
-    <!-- Tela de Seleção (Lobby) -->
-    <div id="quiz-lobby" class="center-stage">
-        <div class="lobby-card">
-            <h1>SIMULADOR CCSA R82</h1>
-            <p>Selecione a quantidade de questões do Check Point para treinar:</p>
-            
-           <div class="mode-select">
-                <button onclick="initQuiz(10)" class="mode-btn">10 Questões<br><span class="desc">Treino Rápido</span></button>
-                <button onclick="initQuiz(50)" class="mode-btn">50 Questões<br><span class="desc">Meio Exame</span></button>
-                <button onclick="initQuiz(100)" class="mode-btn" style="border-color: #FF1B2D;">100 Questões<br><span class="desc" style="color:#FF1B2D;">Exame Completo (CCSA)</span></button>
+    <!-- TELA DE LOGIN / CADASTRO -->
+    <div id="auth-screen" class="center-stage">
+            <div class="lobby-card">
+                <h1 style="color: var(--text-primary);">Acesso aos <span style="color: var(--accent);">Simulados</span></h1>
+                <p>Faça login ou crie sua conta para salvar o progresso na nuvem.</p>
+                
+                <div class="auth-tabs" style="display:flex; justify-content:center; gap:10px; margin-bottom: 20px;">
+                    <button id="tab-login" class="btn-translate active" onclick="switchAuthTab('login')">Entrar</button>
+                    <button id="tab-register" class="btn-translate" onclick="switchAuthTab('register')">Cadastrar</button>
+                </div>
+
+                <!-- Form de Login -->
+                <div id="form-login">
+                    <input type="email" id="login-email" class="auth-input" placeholder="Seu e-mail">
+                    <input type="password" id="login-password" class="auth-input" placeholder="Sua senha">
+                    <button onclick="handleLogin()" class="btn-translate auth-submit" style="background: var(--accent); color: white; border: none; width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">Acessar Plataforma</button>
+                </div>
+
+                <!-- Form de Cadastro -->
+                <div id="form-register" class="hidden">
+                    <input type="email" id="reg-email" class="auth-input" placeholder="Seu e-mail">
+                    <input type="password" id="reg-password" class="auth-input" placeholder="Sua Senha" required>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: -10px; margin-bottom: 15px; text-align: left; padding-left: 5px;">
+                        Mínimo de 8 caracteres, 1 maiúscula, 1 número e 1 caractere especial.
+                    </p>
+                    <input type="password" id="reg-confirm" class="auth-input" placeholder="Confirme sua Senha" required>
+                    <button onclick="handleRegister()" class="btn-translate auth-submit" style="background: var(--accent); color: white; border: none; width: 100%; padding: 12px; margin-top: 10px; font-size: 1rem;">Criar Conta</button>
+                </div>
+
+                <p id="auth-msg"></p>
             </div>
         </div>
-    </div>
+
+    <!-- TELA DE SELEÇÃO DE FABRICANTE (VENDOR MAP) -->
+    <div id="vendor-screen" class="center-stage hidden">
+            <div class="user-info">
+                <span id="user-display-vendor"></span>
+                <button onclick="handleLogout()">Sair da Conta</button>
+            </div>
+            <div class="lobby-card dashboard-card">
+                <h1 id="welcome-msg" style="margin-bottom: 5px;">Bem-vindo de volta!</h1>
+                <p style="margin-bottom: 20px;">Acompanhe seu desempenho e escolha um simulado abaixo.</p>
+
+                <!-- LINK PARA BASE DE CONHECIMENTO / SHAREPOINT (Centralizado em cima do gráfico) -->
+                <div style="display: flex; justify-content: center; margin-bottom: 15px;">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-translate" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-size: 0.95rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border);" title="Acessar Documentação no SharePoint">
+                        <i class="ph ph-book-open" style="font-size: 1.1rem; color: var(--accent);"></i> Base de Conhecimento (SharePoint)
+                    </a>
+                </div>
+                
+                <div class="chart-container" style="position: relative; height:200px; width:100%; margin: 15px 0 20px 0;">
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+                <hr style="border: 0; height: 1px; background: var(--border); margin: 30px 0;">
+
+                <h2>Selecione o <span style="color: var(--accent);">Simulado</span></h2>
+                <div class="mode-select" style="margin-top: 15px;">
+                    <button class="mode-btn" onclick="selectVendor('checkpoint')">
+                        <img src="check-point-logo.png" alt="Check Point Logo" style="height: 38px; margin-bottom: 6px; object-fit: contain;">
+                        <strong>Check Point</strong>
+                        <span class="desc">CCSA R82 (723 Questões)</span>
+                    </button>
+                    <button class="mode-btn" onclick="selectVendor('illumio')">
+                        <img src="logo-illumio.png" alt="Illumio Logo" style="height: 38px; margin-bottom: 6px; object-fit: contain;">
+                        <strong>Illumio</strong>
+                        <span class="desc">Core (188 Questões)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <!-- Tela de Seleção (Lobby do Quiz Específico) -->
+    <div id="quiz-lobby" class="center-stage hidden">
+            <div class="user-info">
+                <span id="user-display"></span>
+                <button onclick="showVendorScreen()">Voltar ao Painel</button>
+                <button onclick="handleLogout()">Sair</button>
+            </div>
+            <div class="lobby-card" style="position: relative;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h1 id="vendor-title" style="margin:0;">Simulador <span style="color: var(--accent);">CCSA R82</span></h1>
+                    <!-- LINK PARA BASE DE CONHECIMENTO / SHAREPOINT -->
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-translate" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 0.85rem;" title="Acessar Documentação no SharePoint">
+                        <i class="ph ph-book-open" style="color: var(--accent);"></i> Base de Conhecimento
+                    </a>
+                </div>
+                
+                <!-- PAINEL DE ESTATÍSTICAS (Spaced Repetition) -->
+                <div id="progress-stats"></div>
+
+                <p style="margin-top:20px;">Selecione a quantidade de questões para treinar:</p>
+                
+                <div class="author-box" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin: 25px 0; text-align: left; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                    <strong style="color: var(--text-primary);">Desenvolvido por Vinicius Kureishi</strong><br><br>
+                    Uma iniciativa comunitária e sem fins lucrativos. O objetivo é fornecer um ambiente de simulação com foco em alta performance e retenção técnica.<br><br>
+                    <strong style="color: var(--accent);">⚠️ AVISO IMPORTANTE:</strong> Este projeto <strong>NÃO É UM DUMP!</strong> As questões presentes aqui são simulações com estrutura, temas e níveis de dificuldade similares aos das provas reais, destinadas exclusivamente ao aprendizado ético.
+                </div>
+
+                <div class="mode-select">
+                    <button onclick="initQuiz(10)" class="mode-btn">10 Questões<br><span class="desc">Treino Rápido</span></button>
+                    <button onclick="initQuiz(50)" class="mode-btn">50 Questões<br><span class="desc">Meio Exame</span></button>
+                    <button onclick="initQuiz(100)" class="mode-btn" style="border-color: var(--accent);">100 Questões<br><span class="desc" style="color:var(--accent);">Exame Completo</span></button>
+                </div>
+            </div>
+        </div>
 
     <!-- Tela do Exame -->
-    <div id="game-ui" class="hidden">
-        <div class="progress-container">
-            <div id="progress-bar" class="progress-bar"></div>
+    <div id="game-ui" class="center-stage hidden" style="width: 100%;">
+            <div class="user-info" style="justify-content: flex-start; margin-bottom: 20px;">
+                <button onclick="showVendorScreen()" class="btn-translate">← Sair do Simulado</button>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="quiz-hud">
+                <div class="hud-item" id="time-left">10:00</div>
+                <div class="hud-item" id="live-score">Acertos: 0</div>
+            </div>
+
+            <main id="quiz-container" style="width: 100%; display: flex; justify-content: center;"></main>
         </div>
-        
-        <!-- HUD de Tempo e Acertos -->
-        <div class="quiz-hud">
-            <div class="hud-item"> <span id="time-left">90:00</span></div>
-            <div class="hud-item"> Acertos: <span id="live-score">0</span></div>
-        </div>
-        
-        <main id="quiz-container" class="center-stage"></main>
-    </div>
+
+
 
     <!-- Tela de Resultado -->
     <div id="result-modal" class="hidden">
         <div class="result-box">
-            <h1 id="result-title">Resultado do Simulador</h1>
-            
-            <div class="score-circle">
-                <span id="score-number">0</span>
-                <span class="score-total" id="score-total-display">/ 0</span>
-            </div>
-            
-            <p id="feedback-msg">...</p>
+            <h2>Simulado Concluído!</h2>
+            <div class="score-circle" id="score-display">0%</div>
+            <div class="score-total" id="score-total-display">0 / 0 Acertos</div>
+            <p id="feedback-msg">Aguardando resultado...</p>
             
             <div class="result-actions">
-                <button onclick="location.reload()" class="btn-restart">Novo Exame</button>
+                <button onclick="showVendorScreen()" class="btn-restart">Voltar ao Painel Principal</button>
             </div>
             
             <div id="detailed-results"></div>
         </div>
     </div>
 
+    <!-- Rodapé -->
     <footer>
         <div class="footer-content">
-            <p>Simulador desenvolvido por <span class="author">n/a</span></p>
+            2026 - <span class="author">Simulador desenvolvido por Vinicius Kureishi</span> | <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">Licença CC BY 4.0</a> | For Educational Purposes Only.
         </div>
     </footer>
     
-    <!-- Scripts dos Dados (Bancos de Questões) -->
-    <script src="data.js"></script>
+    <!-- Scripts -->
     <script src="data1.js"></script>
-    <script src="data2.js"></script>
-    
-    <!-- Script Principal da Lógica -->
+    <script src="data_illumio.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

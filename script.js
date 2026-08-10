@@ -1,10 +1,81 @@
-// --- SISTEMA DE FUSÃO DOS BANCOS DE DADOS ---
-const dataPart0 = typeof fullData !== 'undefined' ? fullData : [];
+// --- SISTEMA DE DADOS ---
 const dataPart1 = typeof fullData1 !== 'undefined' ? fullData1 : [];
-const dataPart2 = typeof fullData2 !== 'undefined' ? fullData2 : []; 
 
-// Junta todas as perguntas em um único "Super Array"
-const allQuestions = [...dataPart0, ...dataPart1, ...dataPart2];
+// Usa apenas o banco de dados unificado limpo (data1.js)
+let allQuestions = [...dataPart1];
+
+let currentVendor = null;
+const vendorDBs = {
+    checkpoint: {
+        data: typeof fullData1 !== 'undefined' ? fullData1 : [],
+        name: 'CCSA R82',
+        theme: 'theme-checkpoint'
+    },
+    illumio: {
+        data: typeof dataIllumio !== 'undefined' ? dataIllumio : [],
+        name: 'Illumio Core',
+        theme: 'theme-illumio'
+    }
+};
+
+function selectVendor(vendorId) {
+    currentVendor = vendorId;
+    const vendorInfo = vendorDBs[vendorId];
+    
+    // Switch Theme
+    document.body.className = vendorInfo.theme;
+    
+    // Switch Logos
+    document.querySelectorAll('.logo-img').forEach(el => el.style.display = 'none');
+    const vendorLogo = document.querySelector('.logo-' + vendorId);
+    if(vendorLogo) vendorLogo.style.display = 'inline-block';
+    
+    // Set Questions Array (dynamic load to ensure data is loaded)
+    if (vendorId === 'checkpoint') {
+        allQuestions = typeof fullData1 !== 'undefined' ? fullData1 : [];
+    } else if (vendorId === 'illumio') {
+        allQuestions = typeof dataIllumio !== 'undefined' ? dataIllumio : [];
+    } else {
+        allQuestions = vendorInfo.data;
+    }
+    console.log("Loaded questions for", vendorId, ":", allQuestions.length);
+    
+    // Update UI Titles
+    document.getElementById('vendor-title').innerHTML = `Simulador <span style="color: var(--accent);">${vendorInfo.name}</span> <div style="font-size: 0.95rem; color: var(--text-secondary); font-weight: 400; margin-top: 5px;">${allQuestions.length} Questões no Banco</div>`;
+    
+    // Hide Vendor map, show Lobby
+    document.getElementById('vendor-screen').classList.add('hidden');
+    document.getElementById('quiz-lobby').classList.remove('hidden');
+    
+    // Refresh stats based on current vendor questions
+    if(supabaseClient && window.currentUserProgress) {
+        renderProgressStats();
+    }
+}
+
+function showVendorScreen() {
+    currentVendor = null;
+    
+    // Switch Theme back to default (neutral)
+    document.body.className = '';
+    
+    // Switch Logos
+    document.querySelectorAll('.logo-img').forEach(el => el.style.display = 'none');
+    const multi = document.querySelector('.logo-multivendor');
+    if(multi) multi.style.display = 'inline-block';
+    
+    // Stop any running timer
+    if (timerInterval) clearInterval(timerInterval);
+    
+    // Hide UI
+    document.getElementById('quiz-lobby').classList.add('hidden');
+    document.getElementById('game-ui').classList.add('hidden');
+    document.getElementById('result-modal').classList.add('hidden');
+    
+    // Show Dashboard
+    document.getElementById('vendor-screen').classList.remove('hidden');
+    renderChart();
+}
 // --------------------------------------------
 
 // =============================================
@@ -15,6 +86,201 @@ const allQuestions = [...dataPart0, ...dataPart1, ...dataPart2];
 // =============================================
 
 const STORAGE_KEY = 'ccsa_prep_question_history';
+
+// =============================================
+// SUPABASE & CLOUD SYNC
+// =============================================
+const SUPABASE_URL = 'https://vehqselmvrzycgepiard.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_S9JtKgh3FZUqg5qQuRcVhA_irHx19x0';
+const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let currentUser = null;
+
+// Verifica sessão ativa ao carregar
+document.addEventListener('DOMContentLoaded', async () => {
+    if (supabaseClient) {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session) {
+            currentUser = session.user;
+            await syncHistoryFromCloud();
+        }
+    }
+    updateAuthUI(); // Garante que a UI seja atualizada logado ou não
+});
+
+// Alterna as abas no Auth Screen
+window.switchAuthTab = function(tab) {
+    const formLogin = document.getElementById('form-login');
+    const formRegister = document.getElementById('form-register');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const msg = document.getElementById('auth-msg');
+    
+    msg.innerText = "";
+
+    if (tab === 'login') {
+        formLogin.classList.remove('hidden');
+        formRegister.classList.add('hidden');
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+    } else {
+        formLogin.classList.add('hidden');
+        formRegister.classList.remove('hidden');
+        tabLogin.classList.remove('active');
+        tabRegister.classList.add('active');
+    }
+}
+
+function translateAuthError(errMsg) {
+    if (!errMsg) return 'Erro desconhecido.';
+    const msg = errMsg.toLowerCase();
+    if (msg.includes('invalid login credentials')) return 'E-mail ou senha incorretos.';
+    if (msg.includes('user already registered')) return 'Este e-mail já está cadastrado.';
+    if (msg.includes('password should be at least')) return 'A senha deve ter no mínimo 6 caracteres.';
+    if (msg.includes('rate limit')) return 'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.';
+    if (msg.includes('invalid email')) return 'Formato de e-mail inválido.';
+    return 'Erro: ' + errMsg;
+}
+
+async function handleLogin() {
+    if (!supabaseClient) return;
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    const msg = document.getElementById('auth-msg');
+    
+    if (!email || !password) {
+        msg.innerText = "Preencha e-mail e senha.";
+        return;
+    }
+    msg.innerText = "Conectando...";
+    
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    
+    if (error) {
+        msg.innerText = translateAuthError(error.message);
+        return;
+    }
+    
+    currentUser = data.user;
+    msg.innerText = "";
+    updateAuthUI();
+    await syncHistoryFromCloud();
+}
+
+async function handleRegister() {
+    if (!supabaseClient) return;
+    const email = document.getElementById('reg-email').value;
+    const password = document.getElementById('reg-password').value;
+    const confirm = document.getElementById('reg-confirm').value;
+    const msg = document.getElementById('auth-msg');
+    
+    // Validações Frontend
+    if (!email || !password) {
+        msg.innerText = "Preencha e-mail e senha.";
+        return;
+    }
+    
+    // Regras de Senha Forte
+    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+{}[\]:;<>,.?~\\/-]).{8,}$/;
+    if (!passwordRegex.test(password)) {
+        msg.innerText = "A senha deve ter no mínimo 8 caracteres, contendo 1 letra maiúscula, 1 número e 1 caractere especial.";
+        return;
+    }
+    
+    if (password !== confirm) {
+        msg.innerText = "As senhas não conferem.";
+        return;
+    }
+    
+    msg.innerText = "Criando conta...";
+    
+    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    if (error) {
+        msg.innerText = translateAuthError(error.message);
+        return;
+    }
+    
+    // Supabase retorna session = null se a confirmação de e-mail for obrigatória
+    if (!data.session) {
+        msg.innerText = "Sucesso! Verifique seu e-mail para confirmar a conta (ou desative a confirmação de e-mail no painel do Supabase).";
+        return;
+    }
+    
+    currentUser = data.user;
+    msg.innerText = "";
+    updateAuthUI();
+    await syncHistoryFromCloud();
+}
+
+async function handleLogout() {
+    if (!supabaseClient) return;
+    await supabaseClient.auth.signOut();
+    currentUser = null;
+    updateAuthUI();
+}
+
+function updateAuthUI() {
+    const authScreen = document.getElementById('auth-screen');
+    const quizLobby = document.getElementById('quiz-lobby');
+    const vendorScreen = document.getElementById('vendor-screen');
+
+    if (currentUser) {
+        // Logado: Esconde tela de Auth, mostra Vendor map
+        if(authScreen) authScreen.classList.add('hidden');
+        if(quizLobby) quizLobby.classList.add('hidden');
+        if(vendorScreen) vendorScreen.classList.remove('hidden');
+        
+        const display = document.getElementById('user-email-display');
+        const displayVendor = document.getElementById('user-display-vendor');
+        if (display) display.innerText = currentUser.email;
+        if (displayVendor) displayVendor.innerText = currentUser.email;
+        
+        const welcome = document.getElementById('welcome-msg');
+        if (welcome) welcome.innerText = "Bem-vindo de volta, " + currentUser.email.split('@')[0] + "!";
+        
+        if (typeof renderChart === 'function') renderChart();
+    } else {
+        // Deslogado: Mostra Auth, Esconde Lobby e Vendor map
+        if(authScreen) authScreen.classList.remove('hidden');
+        if(quizLobby) quizLobby.classList.add('hidden');
+        if(vendorScreen) vendorScreen.classList.add('hidden');
+    }
+}
+
+async function syncHistoryFromCloud() {
+    if (!currentUser || !supabaseClient) return;
+    try {
+        const { data, error } = await supabaseClient
+            .from('user_progress')
+            .select('history_json')
+            .eq('user_id', currentUser.id)
+            .single();
+            
+        if (data && data.history_json) {
+            // Mescla nuvem com local (nuvem vence)
+            const localHistory = loadHistory(true);
+            const merged = { ...localHistory, ...data.history_json };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            if (window.renderProgressStats) window.renderProgressStats();
+        }
+    } catch (e) {
+        console.log("Nenhum histórico remoto encontrado ou erro de conexão.");
+    }
+}
+
+async function syncHistoryToCloud(history) {
+    if (!currentUser || !supabaseClient) return;
+    try {
+        await supabaseClient
+            .from('user_progress')
+            .upsert({ 
+                user_id: currentUser.id, 
+                history_json: history,
+                updated_at: new Date().toISOString()
+            });
+    } catch (e) {
+        console.error("Erro ao sincronizar na nuvem:", e);
+    }
+}
 
 /**
  * Gera um ID único e determinístico para cada questão
@@ -35,12 +301,12 @@ function getQuestionId(question) {
  * Carrega o histórico completo do localStorage.
  * Formato: { "q_abc123": { correct: 3, wrong: 1, lastSeen: timestamp }, ... }
  */
-function loadHistory() {
+function loadHistory(skipCloudSync = false) {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : {};
     } catch (e) {
-        console.warn("Erro ao carregar histórico, resetando:", e);
+        console.warn("Erro ao carregar histórico local:", e);
         return {};
     }
 }
@@ -51,6 +317,8 @@ function loadHistory() {
 function saveHistory(history) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+        // Sincroniza em background se logado
+        syncHistoryToCloud(history);
     } catch (e) {
         console.warn("Erro ao salvar histórico:", e);
     }
@@ -228,6 +496,7 @@ let targetQuestions = 100;
 let quizQuestions = [];
 let userAnswers = {}; 
 let currentQuestionIndex = 0;
+let isTranslated = true; // Global toggle state
 
 // Variáveis para o HUD (Heads-Up Display)
 let liveScore = 0;
@@ -259,23 +528,23 @@ function renderProgressStats() {
     statsDiv.id = 'progress-stats';
     statsDiv.innerHTML = `
         <div class="stats-container">
-            <h3 class="stats-title">📊 Seu Progresso</h3>
+            <h3 class="stats-title">Seu Progresso</h3>
             <div class="stats-grid">
                 <div class="stat-item stat-mastered">
                     <span class="stat-number">${stats.mastered}</span>
-                    <span class="stat-label">Dominadas ✅</span>
+                    <span class="stat-label">Dominadas</span>
                 </div>
                 <div class="stat-item stat-learning">
                     <span class="stat-number">${stats.learning}</span>
-                    <span class="stat-label">Aprendendo 📖</span>
+                    <span class="stat-label">Aprendendo</span>
                 </div>
                 <div class="stat-item stat-weak">
                     <span class="stat-number">${stats.weak}</span>
-                    <span class="stat-label">Precisam Reforço ⚠️</span>
+                    <span class="stat-label">Precisam Reforço</span>
                 </div>
                 <div class="stat-item stat-unseen">
                     <span class="stat-number">${stats.unseen}</span>
-                    <span class="stat-label">Novas 🆕</span>
+                    <span class="stat-label">Novas</span>
                 </div>
             </div>
             <div class="stats-bar-container">
@@ -286,7 +555,7 @@ function renderProgressStats() {
                 </div>
                 <span class="stats-bar-label">${stats.totalQuestions} questões no banco</span>
             </div>
-            <button onclick="resetProgress()" class="btn-reset" title="Apagar todo o histórico de progresso">🗑️ Resetar Progresso</button>
+            <button onclick="resetProgress()" class="btn-reset" title="Apagar todo o histórico de progresso">Resetar Progresso</button>
         </div>
     `;
     
@@ -320,6 +589,11 @@ window.initQuiz = function(amount) {
     const lobby = document.getElementById('quiz-lobby');
     const game = document.getElementById('game-ui');
     
+    if (targetQuestions === 0) {
+        alert("Erro fatal: O banco de questões para este fabricante está vazio.");
+        return;
+    }
+
     if (lobby && game) {
         lobby.classList.add('hidden');
         game.classList.remove('hidden');
@@ -364,7 +638,7 @@ function startTimer(seconds) {
 
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
-            alert("⏰ Tempo esgotado! O exame será finalizado agora.");
+            alert("Tempo esgotado! O exame será finalizado agora.");
             finishQuiz();
         }
     }, 1000); // 1000 milisegundos = 1 segundo
@@ -394,13 +668,23 @@ function renderQuestion() {
     const progressPercent = ((currentQuestionIndex) / targetQuestions) * 100;
     document.getElementById('progress-bar').style.width = `${progressPercent}%`;
 
+    // Se a questão não tiver term_pt (ex: fallback das nativas antigas), desativamos o botão visualmente.
+    const hasTranslation = !!item.term_pt && item.term_pt !== item.term;
+    const btnTranslationState = isTranslated && hasTranslation ? 'active' : '';
+    const qText = isTranslated && item.term_pt ? item.term_pt : item.term;
+
     // Monta o Card da questão
     container.innerHTML = `
         <div class="quiz-card">
-            <div class="question-header">
+            <div class="question-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
                 <span class="question-number">QUESTÃO ${currentQuestionIndex + 1} / ${targetQuestions}</span>
-                <h1 class="term-title">${item.term}</h1>
+                ${hasTranslation ? `
+                <button onclick="toggleTranslation()" class="btn-translate ${btnTranslationState}" title="Traduzir para Português/Inglês">
+                    Traduzir
+                </button>
+                ` : ''}
             </div>
+            <h1 class="term-title" id="question-text">${qText}</h1>
             
             <div class="options-grid" id="options-grid">
                 ${item.shuffledOptions.map((opt, i) => {
@@ -416,6 +700,30 @@ function renderQuestion() {
         </div>
     `;
 }
+
+window.toggleTranslation = function() {
+    isTranslated = !isTranslated;
+    const item = quizQuestions[currentQuestionIndex];
+    
+    // Toggle Button Style
+    const btn = document.querySelector('.btn-translate');
+    if (btn) {
+        if (isTranslated) btn.classList.add('active');
+        else btn.classList.remove('active');
+    }
+    
+    // Toggle Question Text
+    const qText = document.getElementById('question-text');
+    if (qText && item.term_pt) {
+        qText.innerText = isTranslated ? item.term_pt : item.term;
+    }
+    
+    // Toggle Explanation Text
+    const explText = document.getElementById('explanation-text-content');
+    if (explText && item.explanation_pt) {
+        explText.innerHTML = isTranslated ? item.explanation_pt : item.explanation;
+    }
+};
 
 function handleOptionClick(optionIndex, btnElement) {
     const item = quizQuestions[currentQuestionIndex];
@@ -443,7 +751,7 @@ function handleOptionClick(optionIndex, btnElement) {
     if (wasCorrect) {
         // Acertou
         btnElement.classList.add('correct');
-        feedbackArea.innerHTML = `<p style="color: #00b32d; font-weight: bold; font-size: 1.1rem;">✅ Resposta Correta!</p>`;
+        feedbackArea.innerHTML = `<p style="color: #00b32d; font-weight: bold; font-size: 1.1rem;">Resposta Correta</p>`;
         
         // Sobe o score em tempo real e atualiza o HTML
         liveScore++;
@@ -461,12 +769,13 @@ function handleOptionClick(optionIndex, btnElement) {
         }
 
         // Puxa a explicação do arquivo data (se existir)
-        const explanationText = item.explanation ? item.explanation : `A resposta correta é: <strong>${correctAnswer}</strong>`;
+        const currentExpl = isTranslated && item.explanation_pt ? item.explanation_pt : item.explanation;
+        const explanationText = item.explanation ? currentExpl : `A resposta correta é: <strong>${correctAnswer}</strong>`;
         
         feedbackArea.innerHTML = `
-            <p style="color: var(--wrong); font-weight: bold; font-size: 1.1rem;">❌ Resposta Incorreta</p>
+            <p style="color: var(--wrong); font-weight: bold; font-size: 1.1rem;">Resposta Incorreta</p>
             <div style="background: var(--bg-color); border: 1px solid var(--border); padding: 15px; border-radius: 5px; margin-top: 10px; color: var(--text-primary); font-size: 0.95rem; line-height: 1.5;">
-                ${explanationText}
+                <div id="explanation-text-content">${explanationText}</div>
             </div>
         `;
     }
@@ -545,4 +854,105 @@ function finishQuiz() {
     document.getElementById('quiz-container').classList.add('hidden');
     document.querySelector('.quiz-hud').classList.add('hidden');
     document.getElementById('result-modal').classList.remove('hidden');
+}
+
+// =============================================
+// DASHBOARD CHART
+// =============================================
+let progressChartInstance = null;
+
+function renderChart() {
+    const canvas = document.getElementById('progressChart');
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    let sessions = [];
+    try {
+        sessions = JSON.parse(localStorage.getItem('simulado_sessions') || '[]');
+    } catch (e) {
+        console.warn("Erro ao ler simulado_sessions do localStorage", e);
+    }
+    
+    if (sessions.length === 0) {
+        // If no data, show a placeholder
+        sessions.push({ date: new Date().toLocaleDateString(), score: 0, vendor: 'Nenhum' });
+    }
+    
+    // Take only last 10 sessions for the chart
+    const recent = sessions.slice(-10);
+    const labels = recent.map(s => s.date + (s.vendor !== 'Nenhum' ? ' ('+s.vendor.substring(0,3)+')' : ''));
+    const data = recent.map(s => s.score);
+    
+    if (progressChartInstance) {
+        progressChartInstance.destroy();
+    }
+    
+    // Try to get CSS variable for accent color, default to a nice blue if not set
+    const style = getComputedStyle(document.body);
+    const accent = style.getPropertyValue('--accent').trim() || '#3B82F6';
+    
+    progressChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Desempenho (%)',
+                data: data,
+                borderColor: accent,
+                backgroundColor: accent + '33', // 20% opacity
+                borderWidth: 3,
+                pointBackgroundColor: accent,
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: accent,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    titleFont: { size: 13, family: 'Inter' },
+                    bodyFont: { size: 14, family: 'Inter', weight: 'bold' },
+                    padding: 10,
+                    displayColors: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    ticks: { color: 'rgba(255, 255, 255, 0.5)' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: 'rgba(255, 255, 255, 0.5)', maxRotation: 45, minRotation: 45 }
+                }
+            }
+        }
+    });
+}
+
+function saveSessionRecord(score, total, vendorName) {
+    let sessions = [];
+    try {
+        sessions = JSON.parse(localStorage.getItem('simulado_sessions') || '[]');
+    } catch (e) {
+        console.warn("Erro ao ler simulado_sessions", e);
+    }
+    const percentage = Math.round((score / total) * 100);
+    const record = {
+        date: new Date().toLocaleDateString(),
+        score: percentage,
+        totalQuestions: total,
+        vendor: vendorName
+    };
+    sessions.push(record);
+    localStorage.setItem('simulado_sessions', JSON.stringify(sessions));
+    // We can also sync this to Supabase later if we create a table for it.
 }
